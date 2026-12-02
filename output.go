@@ -101,7 +101,11 @@ func ( f *output_file ) Record( packet *packet_metadata, handshakes []string ) {
 
 	addToSummary( packet )
 
-	out, _ := json.Marshal( packet )
+	record := *packet
+	if *metadataOnly {
+		record.Data = ""
+	}
+	out, _ := json.Marshal(&record)
 	_,err := (f.F).WriteString( string(out) )
 	if err != nil {
 		f.F.Flush()

@@ -48,6 +48,7 @@ var (
 	priorityFingerprintArr []string
 	handshakeArr           []string
 	recordOnlyData         *bool
+	metadataOnly           *bool
 	dryrun                 *bool
 	rate                   *int
 	ipv6Enabled            *bool
@@ -104,6 +105,7 @@ func init() {
 	handshake = flag.String("handshakes", "http", "handshakes to scan with")
 	priorityFingerprint = flag.String("priorityFingerprint", "", "fingerprint to prioritize when multiple match")
 	recordOnlyData = flag.Bool("onlyDataRecord", false, "record to file only services that send back data")
+	metadataOnly = flag.Bool("metadata-only", false, "omit response payload bytes from JSON records")
 	dryrun = flag.Bool("dryrun", false, "will read output from ZMap's 'dryrun' mode (activates sendSYNs by default)")
 	rate = flag.Int("rate", 1, "number of IP:ports piped in per second if using sendSYNs")
 	ipv6Enabled = flag.Bool("ipv6", false, "Enable IPv6 support")

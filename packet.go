@@ -70,7 +70,9 @@ type packet_metadata struct {
 	ValFail bool `json:"-"`
 
 	HandshakeNum   int
-	Fingerprint    string `json:"fingerprint,omitempty"`
+	Fingerprint    string   `json:"fingerprint,omitempty"`
+	Candidates     []string `json:"candidates"`
+	PayloadPresent bool     `json:"payload_present"`
 	Timestamp      time.Time
 	LZRResponseL   int    `json:"-"`
 	ExpectedRToLZR string `json:"expectedRToLZR,omitempty"`
@@ -383,7 +385,8 @@ func (packet *packet_metadata) getSourceMac() string {
 
 func (packet *packet_metadata) fingerprintData() {
 
-	packet.Fingerprint = fingerprintResponse(packet.Data)
+	packet.Fingerprint, packet.Candidates = fingerprintResponse(packet.Data)
+	packet.PayloadPresent = packet.Data != ""
 
 }
 

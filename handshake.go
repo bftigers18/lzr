@@ -98,14 +98,17 @@ func hiearchizeFingerprint(fingerprint string) string {
 
 }
 
-func fingerprintResponse(data string) string {
+func fingerprintResponse(data string) (string, []string) {
 	fingerprint := ""
-	tfingerprint := ""
 	multiprint := false
+	candidates := []string{}
 	for _, name := range handshakeKeys {
 		hand := handshakes[name]
-		tfingerprint = hand.Verify(data)
+		tfingerprint := hand.Verify(data)
 		if tfingerprint != "" {
+			if !slices.Contains(candidates, tfingerprint) {
+				candidates = append(candidates, tfingerprint)
+			}
 			//concat fingerprints together
 			if fingerprint == "" {
 				fingerprint += tfingerprint
@@ -123,7 +126,7 @@ func fingerprintResponse(data string) string {
 		fingerprint = "unknown"
 	}
 	fingerprintMap[fingerprint] += 1
-	return fingerprint
+	return fingerprint, candidates
 }
 
 func GetFingerprints() map[string]int {

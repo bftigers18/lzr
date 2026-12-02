@@ -65,6 +65,8 @@ sudo zmap --target-port=9002 -O - --source-ip=$source-ip --dryrun | sudo ./lzr -
 For IPv6, you could just set the ``--ipv6`` flag, and the LZR will switch to IPv6 mode.
 
 ## Flags
+
+JSON records include all matching protocol labels in `candidates` alongside the selected `fingerprint`. The `payload_present` field reports whether the response carried data. Use `--metadata-only` to omit the response payload from the JSON export.
 ```
 $ ./lzr --help
 
